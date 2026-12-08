@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mpr01_lift">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="lift_x120a_lb">
   <!-- MPR01 Type B lift adapted for mounting on a rover.
        Copyright 2023 Vstone Company Limited. SPDX-License-Identifier: Apache-2.0 -->
   <!-- Attach the payload to lift_carriage_link. -->
-  <xacro:macro name="mpr01_lift" params="parent *origin">
+  <xacro:macro name="lift_x120a_lb" params="parent *origin">
     <material name="mpr01_lift_gray">
       <color rgba="0.35 0.35 0.35 1" />
     </material>
