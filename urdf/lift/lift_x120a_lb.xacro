@@ -1,127 +1,125 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="lift_x120a_lb">
-  <!-- MPR01 Type B lift adapted for mounting on a rover.
+  <!-- Lift option for the X120A-LB, adapted from the MPR01 Type B assembly.
        Copyright 2023 Vstone Company Limited. SPDX-License-Identifier: Apache-2.0 -->
-  <!-- Attach the payload to lift_carriage_link. -->
-  <xacro:macro name="lift_x120a_lb" params="parent *origin">
-    <material name="mpr01_lift_gray">
-      <color rgba="0.35 0.35 0.35 1" />
-    </material>
-    <material name="mpr01_lift_white">
-      <color rgba="1 1 1 1" />
-    </material>
+  <!-- Include this file from the X120A-LB model. Attach the payload to lift_carriage_link. -->
+  <material name="x120a_lb_lift_gray">
+    <color rgba="0.35 0.35 0.35 1" />
+  </material>
+  <material name="x120a_lb_lift_white">
+    <color rgba="1 1 1 1" />
+  </material>
 
-    <joint name="base_to_lift_base_joint" type="fixed">
-      <xacro:insert_block name="origin" />
-      <parent link="${parent}" />
-      <child link="lift_base_link" />
-    </joint>
+  <joint name="base_to_lift_base_joint" type="fixed">
+    <origin xyz="0.125 0 0.0025" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="lift_base_link" />
+  </joint>
 
-    <link name="lift_base_link">
-      <inertial>
-        <origin xyz="-0.05160242156186608 -2.1638110684134023e-05 0.7584154826742947" rpy="0 0 0" />
-        <mass value="17.24071454767561" />
-        <inertia ixx="1.985796" iyy="1.888987" izz="0.247658" ixy="1e-05" iyz="-0.000137" ixz="-0.000326" />
-      </inertial>
-      <visual>
-        <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/lift_base_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-        <material name="mpr01_lift_gray" />
-      </visual>
-      <collision>
-        <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/lift_base_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-      </collision>
-    </link>
+  <link name="lift_base_link">
+    <inertial>
+      <origin xyz="-0.05160242156186608 -2.1638110684134023e-05 0.7584154826742947" rpy="0 0 0" />
+      <mass value="17.24071454767561" />
+      <inertia ixx="1.985796" iyy="1.888987" izz="0.247658" ixy="1e-05" iyz="-0.000137" ixz="-0.000326" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/lift_base_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="x120a_lb_lift_gray" />
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/lift_base_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
 
-    <link name="lift_carriage_link">
-      <inertial>
-        <origin xyz="0.004395636088546045 -0.08999999999999944 0.06004059953423724" rpy="0 0 0" />
-        <mass value="3.1374839105650576" />
-        <inertia ixx="0.029282" iyy="0.004287" izz="0.026273" ixy="-0.0" iyz="-2e-06" ixz="-1.4e-05" />
-      </inertial>
-      <visual>
-        <origin xyz="-0.0015 -0.09 -1.0853" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/lift_carriage_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-        <material name="mpr01_lift_white" />
-      </visual>
-      <collision>
-        <origin xyz="-0.0015 -0.09 -1.0853" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/lift_carriage_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-      </collision>
-    </link>
+  <link name="lift_carriage_link">
+    <inertial>
+      <origin xyz="0.004395636088546045 -0.08999999999999944 0.06004059953423724" rpy="0 0 0" />
+      <mass value="3.1374839105650576" />
+      <inertia ixx="0.029282" iyy="0.004287" izz="0.026273" ixy="-0.0" iyz="-2e-06" ixz="-1.4e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0015 -0.09 -1.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/lift_carriage_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="x120a_lb_lift_white" />
+    </visual>
+    <collision>
+      <origin xyz="-0.0015 -0.09 -1.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/lift_carriage_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
 
-    <link name="counterweight_link">
-      <inertial>
-        <origin xyz="-0.04266828929363665 -0.0899965289686505 -0.060501633426515544" rpy="0 0 0" />
-        <mass value="10.913090570856264" />
-        <inertia ixx="0.08545" iyy="0.035411" izz="0.070695" ixy="-1e-06" iyz="1e-06" ixz="1e-06" />
-      </inertial>
-      <visual>
-        <origin xyz="0.0515 -0.09 -0.4355" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/counterweight_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-        <material name="mpr01_lift_white" />
-      </visual>
-      <collision>
-        <origin xyz="0.0515 -0.09 -0.4355" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/counterweight_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-      </collision>
-    </link>
+  <link name="counterweight_link">
+    <inertial>
+      <origin xyz="-0.04266828929363665 -0.0899965289686505 -0.060501633426515544" rpy="0 0 0" />
+      <mass value="10.913090570856264" />
+      <inertia ixx="0.08545" iyy="0.035411" izz="0.070695" ixy="-1e-06" iyz="1e-06" ixz="1e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0515 -0.09 -0.4355" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/counterweight_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="x120a_lb_lift_white" />
+    </visual>
+    <collision>
+      <origin xyz="0.0515 -0.09 -0.4355" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/counterweight_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
 
-    <link name="lift_motor_link">
-      <inertial>
-        <origin xyz="-0.0250000005 -0.0422755835 0.304939199" rpy="0 0 0" />
-        <mass value="0.54" />
-        <inertia ixx="0.000268569743" ixy="4.83791216e-13" ixz="-3.85986079e-13" iyy="0.000390230984" iyz="-5.74379408e-07" izz="0.000269429286" />
-      </inertial>
-      <visual>
-        <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/lift_motor_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-        <material name="mpr01_lift_white" />
-      </visual>
-      <collision>
-        <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
-        <geometry>
-          <mesh filename="package://vs_rover_options_description/meshes/lift/lift_motor_link.stl" scale="0.001 0.001 0.001" />
-        </geometry>
-      </collision>
-    </link>
+  <link name="lift_motor_link">
+    <inertial>
+      <origin xyz="-0.0250000005 -0.0422755835 0.304939199" rpy="0 0 0" />
+      <mass value="0.54" />
+      <inertia ixx="0.000268569743" ixy="4.83791216e-13" ixz="-3.85986079e-13" iyy="0.000390230984" iyz="-5.74379408e-07" izz="0.000269429286" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/lift_motor_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="x120a_lb_lift_white" />
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://vs_rover_options_description/meshes/lift/lift_motor_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
 
-    <joint name="lift_joint" type="prismatic">
-      <origin xyz="0.0015 0.09 0.3153" rpy="0 0 0" />
-      <axis xyz="0 0 1" />
-      <limit lower="0.0" upper="0.740" effort="178.5076758300608" velocity="0.15" />
-      <parent link="lift_base_link" />
-      <child link="lift_carriage_link" />
-    </joint>
+  <joint name="lift_joint" type="prismatic">
+    <origin xyz="0.0015 0.09 0.3153" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0.0" upper="0.740" effort="178.5076758300608" velocity="0.15" />
+    <parent link="lift_base_link" />
+    <child link="lift_carriage_link" />
+  </joint>
 
-    <joint name="counterweight_joint" type="prismatic">
-      <origin xyz="-0.0515 0.09 1.2055" rpy="0 0 0" />
-      <axis xyz="0 0 -1" />
-      <limit lower="0.0" upper="0.740" effort="1360.0" velocity="0.15" />
-      <mimic joint="lift_joint" multiplier="1.0" offset="0.0" />
-      <parent link="lift_base_link" />
-      <child link="counterweight_link" />
-    </joint>
+  <joint name="counterweight_joint" type="prismatic">
+    <origin xyz="-0.0515 0.09 1.2055" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0.0" upper="0.740" effort="1360.0" velocity="0.15" />
+    <mimic joint="lift_joint" multiplier="1.0" offset="0.0" />
+    <parent link="lift_base_link" />
+    <child link="counterweight_link" />
+  </joint>
 
-    <joint name="lift_motor_mount_joint" type="fixed">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <parent link="lift_base_link" />
-      <child link="lift_motor_link" />
-    </joint>
-  </xacro:macro>
+  <joint name="lift_motor_mount_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="lift_base_link" />
+    <child link="lift_motor_link" />
+  </joint>
 </robot>
