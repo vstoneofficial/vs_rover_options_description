@@ -42,8 +42,12 @@
       <limit lower="0.0" upper="0.0023" effort="1" velocity="1.0" />
       <axis xyz="0 1 0" />
       <origin xyz="0 0 0" rpy="0 0 0" />
-      <dynamics damping="0.01" />
+      <dynamics damping="14.0" />
     </joint>
+
+    <gazebo reference="bumper_${prefix}_${num}_joint">
+      <implicitSpringDamper>true</implicitSpringDamper>
+    </gazebo>
 
     <transmission name="bumper_${prefix}_${num}_trans">
       <type>transmission_interface/SimpleTransmission</type>
